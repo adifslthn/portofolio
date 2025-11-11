@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyek - Adif Sulthan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom gradient backgrounds */
+        .gradient-blue {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-green {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+
+        .gradient-purple {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        /* Card hover effects */
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        /* Navbar scroll effect */
+        .navbar-scrolled {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Floating animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Tech tag animation */
+        .tech-tag {
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="font-poppins bg-gradient-to-br from-indigo-50 via-white to-purple-50 min-h-screen">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-blue-900">AS</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Beranda</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">Tentang</a>
+                    <a href="skills.html" class="text-gray-700 hover:text-blue-600 transition">Keahlian</a>
+                    <a href="projects.html" class="text-blue-900 font-medium hover:text-blue-600 transition">Proyek</a>
+                    <a href="experience.html" class="text-gray-700 hover:text-blue-600 transition">Pengalaman</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition">Kontak</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with New Design -->
+    <section class="pt-32 pb-16 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div>
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <div class="text-center mb-16">
+                <h1
+                    class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6">
+                    Portfolio Proyek
+                </h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Koleksi karya terbaik saya dalam mengembangkan solusi digital yang inovatif
+                </p>
+            </div>
+
+            <!-- Featured Project -->
+            <div class="mb-16">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 gradient-blue p-12 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <i class="fas fa-globe text-8xl mb-6 float-animation"></i>
+                                <h3 class="text-3xl font-bold mb-2">Featured Project</h3>
+                                <p class="text-lg opacity-90">Web Application Development</p>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 p-12">
+                            <div class="flex items-center mb-4">
+                                <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+                                    <i class="fas fa-check-circle mr-2"></i>Completed
+                                </span>
+                            </div>
+                            <h2 class="text-3xl font-bold text-gray-800 mb-4">Web Application Development</h2>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Aplikasi web modern dengan Laravel dan Node.js yang mengimplementasikan fitur CRUD
+                                lengkap,
+                                sistem autentikasi yang aman, dan antarmuka responsif yang user-friendly menggunakan
+                                Tailwind CSS.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span
+                                    class="tech-tag px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Laravel</span>
+                                <span
+                                    class="tech-tag px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Node.js</span>
+                                <span
+                                    class="tech-tag px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Tailwind
+                                    CSS</span>
+                                <span
+                                    class="tech-tag px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">Bootstrap</span>
+                            </div>
+                            <div class="flex items-center text-gray-500">
+                                <i class="far fa-calendar-alt mr-2"></i>
+                                <span>Completed in 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Mobile App Project -->
+                <div class="project-card bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="gradient-green p-8 text-center">
+                        <i class="fas fa-mobile-alt text-white text-6xl mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white">Mobile Application</h3>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center mb-4">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+                                <i class="fas fa-check-circle mr-1"></i>Completed
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">Mobile App Development</h4>
+                        <p class="text-gray-600 mb-4">
+                            Aplikasi mobile Android dengan Java yang memiliki antarmuka intuitif,
+                            manajemen data lokal dengan SQLite, dan integrasi API backend yang seamless.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span
+                                class="tech-tag px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Java</span>
+                            <span class="tech-tag px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Android
+                                Studio</span>
+                            <span
+                                class="tech-tag px-2 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">SQLite</span>
+                        </div>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="far fa-clock mr-2"></i>
+                            <span>2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Project -->
+                <div class="project-card bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="gradient-purple p-8 text-center">
+                        <i class="fas fa-brain text-white text-6xl mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white">AI & Machine Learning</h3>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center mb-4">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+                                <i class="fas fa-check-circle mr-1"></i>Completed
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">AI Plant Classification</h4>
+                        <p class="text-gray-600 mb-4">
+                            Model CNN untuk klasifikasi jenis tanaman menggunakan Python dengan TensorFlow/Keras,
+                            mencapai akurasi tinggi dengan optimasi efisiensi model.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span
+                                class="tech-tag px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs">Python</span>
+                            <span class="tech-tag px-2 py-1 bg-red-100 text-red-700 rounded-full text-xs">CNN</span>
+                            <span
+                                class="tech-tag px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">TensorFlow</span>
+                            <span
+                                class="tech-tag px-2 py-1 bg-green-100 text-green-700 rounded-full text-xs">Keras</span>
+                        </div>
+                        <div class="flex items-center text-gray-500 text-sm">
+                            <i class="far fa-clock mr-2"></i>
+                            <span>2023</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Stats -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">3+</h3>
+                    <p class="text-gray-600">Projects Completed</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-code text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">8+</h3>
+                    <p class="text-gray-600">Technologies Used</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-trophy text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">100%</h3>
+                    <p class="text-gray-600">Client Satisfaction</p>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="mt-16 text-center">
+                <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-white">
+                    <h2 class="text-3xl font-bold mb-4">Tertarik Berkolaborasi?</h2>
+                    <p class="text-lg mb-8 opacity-90">
+                        Saya selalu terbuka untuk proyek baru dan kesempatan kolaborasi yang menantang
+                    </p>
+                    <a href="contact.html"
+                        class="inline-flex items-center px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-envelope mr-2"></i> Hubungi Saya
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2024 Adif Sulthan. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-blue-400 transition">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-blue-400 transition">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="mailto:nafisulthan@gmail.com" class="hover:text-blue-400 transition">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

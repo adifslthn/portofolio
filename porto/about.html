@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Saya - Adif Sulthan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS (Inline) -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        /* Navbar scroll effect */
+        .navbar-scrolled {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hover effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tech-tag {
+            transition: all 0.2s ease;
+        }
+
+        .tech-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Gradient backgrounds */
+        .gradient-blue {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-green {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+
+        .gradient-purple {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .gradient-orange {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="font-poppins bg-gradient-to-br from-indigo-50 via-white to-purple-50 min-h-screen">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-blue-900">AS</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Beranda</a>
+                    <a href="about.html" class="text-blue-900 font-medium hover:text-blue-600 transition">Tentang</a>
+                    <a href="skills.html" class="text-gray-700 hover:text-blue-600 transition">Keahlian</a>
+                    <a href="projects.html" class="text-gray-700 hover:text-blue-600 transition">Proyek</a>
+                    <a href="experience.html" class="text-gray-700 hover:text-blue-600 transition">Pengalaman</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition">Kontak</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with New Design -->
+    <section class="pt-32 pb-16 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div>
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <div class="text-center mb-16">
+                <h1
+                    class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6">
+                    Tentang Saya
+                </h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Mengenal lebih dekat tentang saya, pendidikan, dan perjalanan profesional
+                </p>
+            </div>
+
+            <!-- Profile Section with Image -->
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 gradient-blue p-12 flex items-center justify-center">
+                        <div class="text-center">
+                            <!-- Profile Image -->
+                            <div
+                                class="w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white shadow-xl float-animation">
+                                <img src="assets/img/profil.jpeg" alt="Adif Sulthan"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <h2 class="text-3xl font-bold text-white mb-2">Adif Sulthan</h2>
+                            <p class="text-lg text-white/90">Software Engineer</p>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 p-12">
+                        <div class="mb-6">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Halo, Saya Adif Sulthan!</h3>
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                Saya adalah mahasiswa Universitas Dian Nuswantoro, program studi Teknik Informatika di
+                                bawah naungan Fakultas Ilmu Komputer. Saya memiliki pengalaman dalam membuat beberapa
+                                proyek berbasis web dan mobile.
+                            </p>
+                            <p class="text-gray-600 mb-4 leading-relaxed">
+                                Dengan passion yang kuat dalam teknologi, saya selalu bersemangat untuk mempelajari
+                                hal-hal baru dan menghadapi tantangan dalam pengembangan perangkat lunak. Senang
+                                berkenalan dengan Anda!
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="tech-tag px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Software
+                                Engineer</span>
+                            <span
+                                class="tech-tag px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Web
+                                Developer</span>
+                            <span
+                                class="tech-tag px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Mobile
+                                Developer</span>
+                            <span
+                                class="tech-tag px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium">AI
+                                Enthusiast</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-phone text-blue-600 mr-2"></i>
+                                <span>083-842-556-627</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-envelope text-blue-600 mr-2"></i>
+                                <span>nafisulthan@gmail.com</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-map-marker-alt text-blue-600 mr-2"></i>
+                                <span>Semarang, Jawa Tengah</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-flag text-blue-600 mr-2"></i>
+                                <span>Indonesia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover-lift">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">3+</h3>
+                    <p class="text-gray-600">Proyek Selesai</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover-lift">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-code text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">8+</h3>
+                    <p class="text-gray-600">Teknologi Dikuasai</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover-lift">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-trophy text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">2</h3>
+                    <p class="text-gray-600">Pengalaman Magang</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover-lift">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">4.5</h3>
+                    <p class="text-gray-600">Rating Klien</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section with New Design -->
+    <section class="py-16 px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-12 text-center">Pendidikan</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gradient-to-r from-blue-50 to-white rounded-2xl shadow-xl p-8 hover-lift">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-graduation-cap text-blue-600 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-blue-900">Universitas Dian Nuswantoro</h3>
+                            <p class="text-lg text-blue-600">S1 Teknik Informatika</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+                            <i class="fas fa-clock mr-2"></i>Sedang Berjalan
+                        </span>
+                    </div>
+                    <p class="text-gray-600 mb-2">Jurusan RPL (Rekayasa Perangkat Lunak)</p>
+                    <p class="text-gray-500">Fakultas Ilmu Komputer</p>
+                    <div class="mt-4 pt-4 border-t border-blue-100">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Web
+                                Development</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Mobile
+                                Development</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">AI & Machine
+                                Learning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-green-50 to-white rounded-2xl shadow-xl p-8 hover-lift">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-school text-green-600 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-blue-900">SMK N 8 SEMARANG</h3>
+                            <p class="text-lg text-green-600">Software Engineering</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+                            <i class="fas fa-check-circle mr-2"></i>Selesai
+                        </span>
+                    </div>
+                    <p class="text-gray-600">Program Keahlian Rekayasa Perangkat Lunak</p>
+                    <div class="mt-4 pt-4 border-t border-green-100">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">PHP</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Java</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">Database</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Preview Section -->
+    <section class="py-16 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-12 text-center">Keahlian Utama</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="skill-card bg-white rounded-2xl shadow-xl p-8">
+                    <div
+                        class="gradient-blue w-16 h-16 rounded-xl flex items-center justify-center mb-6 float-animation">
+                        <i class="fas fa-server text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">Backend Development</h3>
+                    <p class="text-gray-600 mb-4">Mengembangkan API dan logika server dengan berbagai teknologi modern
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">PHP</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Java</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs">Python</span>
+                    </div>
+                </div>
+
+                <div class="skill-card bg-white rounded-2xl shadow-xl p-8">
+                    <div
+                        class="gradient-green w-16 h-16 rounded-xl flex items-center justify-center mb-6 float-animation">
+                        <i class="fas fa-laptop-code text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">Frontend Development</h3>
+                    <p class="text-gray-600 mb-4">Membuat antarmuka yang menarik dan responsif dengan teknologi terkini
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">HTML & CSS</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Tailwind</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs">Figma</span>
+                    </div>
+                </div>
+
+                <div class="skill-card bg-white rounded-2xl shadow-xl p-8">
+                    <div
+                        class="gradient-purple w-16 h-16 rounded-xl flex items-center justify-center mb-6 float-animation">
+                        <i class="fas fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-4">AI & Machine Learning</h3>
+                    <p class="text-gray-600 mb-4">Mengimplementasikan model AI untuk berbagai kasus penggunaan</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">TensorFlow</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">CNN</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">Python</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="py-16 px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-12 text-center">Minat & Hobi</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 text-center hover-lift">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-book text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-900 mb-2">Membaca</h3>
+                    <p class="text-gray-600 text-sm">Buku teknologi dan pengembangan diri</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-6 text-center hover-lift">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gamepad text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-900 mb-2">Gaming</h3>
+                    <p class="text-gray-600 text-sm">Game strategi dan puzzle</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-white rounded-2xl p-6 text-center hover-lift">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-music text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-900 mb-2">Musik</h3>
+                    <p class="text-gray-600 text-sm">Berbagai genre musik</p>
+                </div>
+
+                <div class="bg-gradient-to-br from-yellow-50 to-white rounded-2xl p-6 text-center hover-lift">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-plane text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-900 mb-2">Traveling</h3>
+                    <p class="text-gray-600 text-sm">Jelajahi tempat-tempat baru</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 px-6">
+        <div class="container mx-auto max-w-4xl">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-center text-white">
+                <h2 class="text-3xl font-bold mb-4">Tertarik Berkolaborasi?</h2>
+                <p class="text-lg mb-8 opacity-90">
+                    Saya selalu terbuka untuk proyek baru dan kesempatan kolaborasi yang menantang
+                </p>
+                <a href="contact.html"
+                    class="inline-flex items-center px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                    <i class="fas fa-envelope mr-2"></i> Hubungi Saya
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2024 Adif Sulthan. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-blue-400 transition">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-blue-400 transition">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="mailto:nafisulthan@gmail.com" class="hover:text-blue-400 transition">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

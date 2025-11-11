@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keahlian - Adif Sulthan</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS (Inline) -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom animations */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .rotate-animation {
+            animation: rotate 20s linear infinite;
+        }
+
+        /* Skill Progress Animation */
+        .skill-progress {
+            width: 0;
+            transition: width 2s ease-out;
+        }
+
+        .skill-progress.animate {
+            width: var(--width);
+        }
+
+        /* Gradient backgrounds */
+        .gradient-blue {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-green {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+
+        .gradient-purple {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .gradient-orange {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        /* Navbar scroll effect */
+        .navbar-scrolled {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hover effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tech-tag {
+            transition: all 0.2s ease;
+        }
+
+        .tech-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Skill item animation */
+        .skill-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .skill-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Icon styling */
+        .icon-large {
+            font-size: 6rem;
+        }
+
+        .icon-medium {
+            font-size: 3rem;
+        }
+
+        .icon-small {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+
+<body class="font-poppins bg-gradient-to-br from-indigo-50 via-white to-purple-50 min-h-screen">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-blue-900">AS</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition">Beranda</a>
+                    <a href="about.html" class="text-gray-700 hover:text-blue-600 transition">Tentang</a>
+                    <a href="skills.html" class="text-blue-900 font-medium hover:text-blue-600 transition">Keahlian</a>
+                    <a href="projects.html" class="text-gray-700 hover:text-blue-600 transition">Proyek</a>
+                    <a href="experience.html" class="text-gray-700 hover:text-blue-600 transition">Pengalaman</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition">Kontak</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Programming Icons -->
+    <section class="pt-32 pb-16 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10"></div>
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <div class="text-center mb-16">
+                <h1
+                    class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-6">
+                    Keahlian Saya
+                </h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Berbagai teknologi dan framework yang telah saya pelajari dan gunakan dalam pengembangan proyek
+                </p>
+            </div>
+
+            <!-- Hero Programming Icons -->
+            <div class="relative mb-16">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 gradient-blue p-12 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <div class="mb-6 relative">
+                                    <i class="fas fa-code icon-large float-animation"></i>
+                                    <i class="fas fa-terminal icon-medium absolute -top-4 -right-4 opacity-50"></i>
+                                    <i class="fas fa-laptop-code icon-small absolute -bottom-4 -left-4 opacity-50"></i>
+                                </div>
+                                <h3 class="text-3xl font-bold mb-2">Technical Expertise</h3>
+                                <p class="text-lg opacity-90">Menguasai berbagai teknologi modern</p>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 p-12">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-6">Perjalanan Teknis Saya</h2>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Sebagai seorang Software Engineer, saya telah mengembangkan keahlian di berbagai bidang
+                                teknologi, dari backend development hingga AI & Machine Learning.
+                            </p>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Saya percaya bahwa pembelajaran berkelanjutan adalah kunci untuk tetap relevan dalam
+                                industri teknologi yang terus berkembang pesat.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="text-center p-4 bg-blue-50 rounded-xl hover-lift">
+                                    <i class="fas fa-laptop-code text-blue-600 text-2xl mb-2"></i>
+                                    <h3 class="font-bold text-gray-800">Full Stack</h3>
+                                </div>
+                                <div class="text-center p-4 bg-purple-50 rounded-xl hover-lift">
+                                    <i class="fas fa-brain text-purple-600 text-2xl mb-2"></i>
+                                    <h3 class="font-bold text-gray-800">AI & ML</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Stats with Programming Icons -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover-lift">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">12+</h3>
+                    <p class="text-gray-600">Bahasa Pemrograman</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover-lift">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-layer-group text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">8+</h3>
+                    <p class="text-gray-600">Framework & Tools</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover-lift">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-database text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">5+</h3>
+                    <p class="text-gray-600">Database Systems</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover-lift">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-project-diagram text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">20+</h3>
+                    <p class="text-gray-600">Proyek Selesai</p>
+                </div>
+            </div>
+
+            <!-- Skills Grid with Programming Icons -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Backend Skills -->
+                <div class="skill-card bg-white rounded-3xl shadow-xl overflow-hidden">
+                    <div class="gradient-blue p-8 text-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-server text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold">Backend Development</h2>
+                                <p class="opacity-90">Server-side technologies</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="space-y-6">
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-php text-blue-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">PHP</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">90%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-blue-600 to-blue-400 h-3 rounded-full"
+                                        data-width="90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-java text-red-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">Java</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-blue-600 to-blue-400 h-3 rounded-full"
+                                        data-width="85%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-python text-yellow-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">Python</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">80%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-blue-600 to-blue-400 h-3 rounded-full"
+                                        data-width="80%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-code text-blue-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">C++</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">75%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-blue-600 to-blue-400 h-3 rounded-full"
+                                        data-width="75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frontend Skills -->
+                <div class="skill-card bg-white rounded-3xl shadow-xl overflow-hidden">
+                    <div class="gradient-green p-8 text-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-laptop-code text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold">Frontend Development</h2>
+                                <p class="opacity-90">Client-side technologies</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="space-y-6">
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-html5 text-orange-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">HTML & CSS</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">95%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-green-600 to-green-400 h-3 rounded-full"
+                                        data-width="95%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-wind text-blue-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">Tailwind CSS</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">90%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-green-600 to-green-400 h-3 rounded-full"
+                                        data-width="90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-figma text-purple-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">Figma</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-green-600 to-green-400 h-3 rounded-full"
+                                        data-width="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Framework Skills -->
+                <div class="skill-card bg-white rounded-3xl shadow-xl overflow-hidden">
+                    <div class="gradient-purple p-8 text-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-layer-group text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold">Framework & Tools</h2>
+                                <p class="opacity-90">Development frameworks</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="space-y-6">
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-laravel text-red-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">Laravel</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">88%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-purple-600 to-purple-400 h-3 rounded-full"
+                                        data-width="88%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-node text-green-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">Node.js</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">82%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-purple-600 to-purple-400 h-3 rounded-full"
+                                        data-width="82%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-bootstrap text-purple-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">Bootstrap</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">87%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-purple-600 to-purple-400 h-3 rounded-full"
+                                        data-width="87%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI/ML Skills -->
+                <div class="skill-card bg-white rounded-3xl shadow-xl overflow-hidden">
+                    <div class="gradient-orange p-8 text-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-brain text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold">AI & Machine Learning</h2>
+                                <p class="opacity-90">Artificial Intelligence</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="space-y-6">
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-brain text-orange-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">TensorFlow/Keras</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">78%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-orange-600 to-orange-400 h-3 rounded-full"
+                                        data-width="78%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-project-diagram text-red-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">CNN</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">75%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-orange-600 to-orange-400 h-3 rounded-full"
+                                        data-width="75%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="flex justify-between mb-2">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-database text-blue-600 mr-2"></i>
+                                        <span class="font-medium text-gray-700">Data Processing</span>
+                                    </div>
+                                    <span class="text-blue-600 font-semibold">80%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-progress bg-gradient-to-r from-orange-600 to-orange-400 h-3 rounded-full"
+                                        data-width="80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Path Section with Programming Icons -->
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-blue-900 mb-8 text-center">Perjalanan Pembelajaran</h2>
+                <div class="bg-white rounded-3xl shadow-xl p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div
+                                class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-graduation-cap text-blue-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Fundamental</h3>
+                            <p class="text-gray-600">Dasar-dasar pemrograman dan algoritma</p>
+                        </div>
+                        <div class="text-center">
+                            <div
+                                class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-code text-green-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Praktik</h3>
+                            <p class="text-gray-600">Membangun proyek nyata dengan berbagai teknologi</p>
+                        </div>
+                        <div class="text-center">
+                            <div
+                                class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-rocket text-purple-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Eksplorasi</h3>
+                            <p class="text-gray-600">Terus mempelajari teknologi baru dan tren industri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action with Programming Icons -->
+            <div class="text-center">
+                <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-white">
+                    <div class="mb-6">
+                        <i class="fas fa-code text-6xl float-animation"></i>
+                        <i class="fas fa-terminal text-4xl ml-4 opacity-50"></i>
+                        <i class="fas fa-laptop-code text-4xl ml-2 opacity-50"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-4">Tertarik dengan Keahlian Saya?</h2>
+                    <p class="text-lg mb-8 opacity-90">
+                        Saya selalu terbuka untuk proyek baru dan kesempatan kolaborasi yang menantang
+                    </p>
+                    <a href="contact.html"
+                        class="inline-flex items-center px-8 py-4 bg-white text-blue-600 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                        <i class="fas fa-envelope mr-2"></i> Hubungi Saya
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2024 Adif Sulthan. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-blue-400 transition">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                    </a>
+                    <a href="#" class="hover:text-blue-400 transition">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="mailto:nafisulthan@gmail.com" class="hover:text-blue-400 transition">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript (Inline) -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Skill Progress Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+
+                    // Animate skill progress bars
+                    const progressBar = entry.target.querySelector('.skill-progress');
+                    if (progressBar) {
+                        const width = progressBar.getAttribute('data-width');
+                        progressBar.style.setProperty('--width', width);
+                        progressBar.classList.add('animate');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe skill items
+        document.addEventListener('DOMContentLoaded', () => {
+            const skillItems = document.querySelectorAll('.skill-item');
+            skillItems.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>
